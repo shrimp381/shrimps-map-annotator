@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap");
+
+/* ---------- overlay ---------- */
+#sma-overlay { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#sma-overlay > svg { width: 100%; height: 100%; overflow: visible; }
+#sma-overlay.sma-hidden { display: none; }
+#sma-overlay.sma-active { pointer-events: auto; }
+#sma-overlay.sma-active[data-tool="pin"], #sma-overlay.sma-active[data-tool="zone"] { cursor: crosshair; }
+#sma-overlay.panning { cursor: grabbing; }
+#sma-overlay .sma-zone { pointer-events: none; }
+#sma-overlay.sma-active .sma-zone { pointer-events: visiblePainted; cursor: pointer; }
+#sma-overlay.sma-active[data-tool="zone"] .sma-zone { pointer-events: none; }
+#sma-overlay .sma-zone.hid { opacity: .4; }
+#sma-overlay .sma-zone.sel polygon { stroke-dasharray: var(--dash); }
+#sma-overlay .sma-pin { pointer-events: visiblePainted; cursor: pointer; }
+#sma-overlay.sma-active[data-tool="zone"] .sma-pin { pointer-events: none; }
+#sma-overlay .sma-pin.hid { opacity: .45; }
+#sma-overlay .sma-pin text, #sma-overlay .sma-zl { font-family: Oswald, "Modesto Condensed", sans-serif; font-weight: 700; pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+#sma-overlay .sma-zl { paint-order: stroke; stroke: #0b0b12; letter-spacing: .04em; }
+#sma-overlay .sma-pin.hl .body { stroke: #fff; stroke-width: var(--hw); }
+#sma-overlay .sma-pin.flash .body { animation: sma-flash 1.2s ease 2; }
+#sma-overlay .sma-vtx { fill: #fff; stroke: #ff6400; cursor: move; pointer-events: all; }
+@keyframes sma-flash { 50% { stroke: #ff6400; stroke-width: calc(var(--hw) * 2.5); } }
+@media (prefers-reduced-motion: reduce) { #sma-overlay .sma-pin.flash .body { animation: none; } }
+
+#sma-tip { position: fixed; z-index: 10000; display: none; pointer-events: none; white-space: nowrap; background: rgba(0,0,0,.85); color: #f0e9dc; border: 1px solid #555; border-radius: 4px; padding: 3px 8px; font-size: 13px; }
+
+#sma-ctx { position: fixed; z-index: 10000; display: none; min-width: 180px; padding: 4px; background: rgba(14,12,20,.96); border: 1px solid #4a4250; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+#sma-ctx button { display: flex; gap: 10px; align-items: center; width: 100%; background: none; border: 0; padding: 6px 10px; border-radius: 4px; color: #efe6d8; text-align: left; cursor: pointer; font-size: 14px; }
+#sma-ctx button:hover { background: rgba(255,100,0,.18); }
+#sma-ctx button i { width: 16px; color: #a99f92; }
+
+/* ---------- pin / zone type chips ---------- */
+#sma-opts { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 70; display: none; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: center; max-width: min(900px, 70vw); background: rgba(14,12,20,.92); border: 1px solid #4a4250; border-radius: 6px; padding: 6px 8px; color: #efe6d8; }
+#sma-opts.show { display: flex; }
+#sma-opts b { font-size: 12px; color: #a99f92; font-weight: 600; }
+#sma-opts small { font-size: 12px; color: #a99f92; }
+#sma-opts .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #4a4250; background: #1c1a24; border-radius: 14px; padding: 3px 10px; cursor: pointer; font-size: 13px; }
+#sma-opts .chip.on { border-color: #ff6400; color: #fff; background: #2a1a12; }
+#sma-opts .sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.5); }
+#sma-opts .sw.sq { border-radius: 2px; }
+
+/* ---------- legend ---------- */
+.sma-legend .window-content { padding: 6px; }
+.sma-legend .sec { margin-bottom: 4px; }
+.sma-legend .sec-h { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 4px; cursor: pointer; font-family: Oswald, sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .03em; }
+.sma-legend .sec-h:hover { background: rgba(255,255,255,.06); }
+.sma-legend .cnt { margin-left: auto; font-size: 12px; opacity: .65; font-family: var(--font-body, sans-serif); }
+.sma-legend .chev { font-size: 11px; width: 12px; opacity: .7; transition: transform .15s; }
+.sma-legend .sec.shut .chev { transform: rotate(-90deg); }
+.sma-legend .sec.shut ul { display: none; }
+.sma-legend ul { list-style: none; margin: 0; padding: 0 0 0 4px; }
+.sma-legend li { display: flex; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 4px; cursor: pointer; font-size: 13px; min-height: 28px; }
+.sma-legend li:hover, .sma-legend li.hl { background: rgba(255,100,0,.15); }
+.sma-legend li.empty { opacity: .6; cursor: default; }
+.sma-legend li.zl { padding-left: 34px; }
+.sma-legend li.hid .nm { opacity: .5; font-style: italic; }
+.sma-legend li .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sma-legend li .sub { font-size: 11px; width: 14px; opacity: .6; }
+.sma-legend li .ic { width: 18px; text-align: center; opacity: 0; }
+.sma-legend li:hover .ic { opacity: .75; }
+.sma-legend li .grip { cursor: grab; }
+.sma-legend li.drop { box-shadow: inset 0 2px 0 #ff6400; }
+.sma-legend li.dragging { opacity: .4; }
+.sma-legend .badge { flex: none; min-width: 22px; height: 22px; padding: 0 4px; display: grid; place-items: center; font: 700 12px Oswald, sans-serif; border: 1px solid rgba(0,0,0,.5); }
+.sma-legend .badge.mini { min-width: 14px; height: 14px; padding: 0; }
+.sma-legend .badge.circle { border-radius: 50%; }
+.sma-legend .badge.square { border-radius: 4px; }
+.sma-legend .badge.diamond { border-radius: 3px; transform: rotate(45deg) scale(.8); }
+.sma-legend .badge.diamond b { transform: rotate(-45deg); }
+.sma-legend .badge.hex { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
+.sma-legend .sw { flex: none; width: 22px; height: 16px; border-radius: 3px; }
+.sma-legend .hint { opacity: .7; padding: 8px; }
+
+/* ---------- dialogs ---------- */
+.sma-form .form-group { margin-bottom: 6px; }
+.sma-form .form-group.stacked { flex-direction: column; align-items: stretch; }
+.sma-form textarea { min-height: 80px; resize: vertical; }
+.sma-form .hint, .sma-cfg .hint { font-size: 12px; opacity: .7; margin: 6px 0 0; }
+.sma-notes { white-space: pre-wrap; margin: 0; }
+
+/* ---------- configure ---------- */
+.sma-cfg .sma-tabs { display: flex; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.sma-cfg .sma-tabs button { flex: 0 0 auto; width: auto; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 10px; opacity: .7; }
+.sma-cfg .sma-tabs button.active { opacity: 1; border-bottom-color: #ff6400; }
+.sma-cfg .rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.sma-cfg .row { display: grid; grid-template-columns: 38px minmax(0,1fr) 110px 34px; gap: 6px; align-items: center; }
+.sma-cfg .row.z { grid-template-columns: 38px minmax(0,1fr) 110px 80px 34px; }
+.sma-cfg .row input[type="color"] { width: 38px; height: 30px; padding: 0; border: 1px solid rgba(255,255,255,.2); }
+.sma-cfg .form-group { margin-bottom: 6px; }

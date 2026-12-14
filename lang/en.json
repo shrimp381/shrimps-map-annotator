@@ -1,0 +1,5 @@
+{
+  "SMA.Control": "Map Annotations",
+  "SMA.Settings.AutoLegend.Name": "Open the legend automatically",
+  "SMA.Settings.AutoLegend.Hint": "Open the Map Legend window when you view a scene that has pins or zones."
+}
